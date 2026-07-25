@@ -1,0 +1,21 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+*_坑
+ehthumbs.db
+Thumbs.db
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs and databases
+*.log
+*.sqlite
+
+# Dependency directories (if any)
+node_modules/
+dist/
+build/

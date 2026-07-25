@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-about" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="400" rx="24" fill="#1E293B"/>
+
+  <!-- Modern Academy Campus Building Illustration -->
+  <!-- Main Glass Facade -->
+  <rect x="80" y="80" width="440" height="280" rx="16" fill="url(#bg-about)" opacity="0.3"/>
+  <rect x="120" y="120" width="360" height="240" rx="12" fill="#0D5C56" opacity="0.8"/>
+
+  <!-- Windows Grid -->
+  <g fill="#14B8A6" opacity="0.5">
+    <rect x="150" y="150" width="60" height="40" rx="4"/>
+    <rect x="230" y="150" width="60" height="40" rx="4"/>
+    <rect x="310" y="150" width="60" height="40" rx="4"/>
+    <rect x="390" y="150" width="60" height="40" rx="4"/>
+
+    <rect x="150" y="210" width="60" height="40" rx="4"/>
+    <rect x="230" y="210" width="60" height="40" rx="4"/>
+    <rect x="310" y="210" width="60" height="40" rx="4"/>
+    <rect x="390" y="210" width="60" height="40" rx="4"/>
+  </g>
+
+  <!-- Modern Entrance -->
+  <rect x="250" y="270" width="100" height="90" fill="#F8FAFC" opacity="0.9"/>
+  <rect x="260" y="280" width="38" height="80" fill="#0F766E"/>
+  <rect x="302" y="280" width="38" height="80" fill="#0F766E"/>
+
+  <!-- Logo Emblem Top -->
+  <circle cx="300" cy="80" r="30" fill="#F59E0B"/>
+  <path d="M 292 80 L 297 70 L 308 80 L 300 85 Z" fill="#FFF"/>
+
+  <text x="300" y="40" font-family="Poppins" font-size="20" font-weight="bold" fill="#F8FAFC" text-anchor="middle">SPARKS ACADEMY CAMPUS</text>
+</svg>

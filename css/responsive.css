@@ -1,0 +1,247 @@
+/* ==========================================================================
+   SPARKS ACADEMY - RESPONSIVE BREAKPOINTS (320px to 4K)
+   ========================================================================== */
+
+/* Ultra Wide & 4K Displays (Above 1920px) */
+@media (min-width: 1921px) {
+  .container {
+    max-width: 1600px;
+  }
+  
+  .hero-headline {
+    font-size: 4.5rem;
+  }
+  
+  .section-title {
+    font-size: 3.2rem;
+  }
+
+  .stat-number {
+    font-size: 3.8rem;
+  }
+}
+
+/* Laptops & Standard Desktops (1025px - 1440px) */
+@media (max-width: 1440px) {
+  .container {
+    max-width: 1140px;
+  }
+  
+  .hero-headline {
+    font-size: 3rem;
+  }
+}
+
+/* Tablets & Small Laptops (769px - 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    width: 92%;
+  }
+
+  /* Navbar */
+  .nav-menu {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* Hero Section */
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-content {
+    align-items: center;
+  }
+
+  .hero-headline {
+    font-size: 2.7rem;
+  }
+
+  .hero-subheading {
+    margin: 0 auto 28px;
+  }
+
+  .hero-cta-group {
+    justify-content: center;
+  }
+
+  .floating-badge-1 {
+    top: 5px;
+    left: -5px;
+  }
+
+  .floating-badge-2 {
+    bottom: 10px;
+    right: -5px;
+  }
+
+  /* Stats Section */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* About Section */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* Courses & Faculty & Results */
+  .courses-grid,
+  .faculty-grid,
+  .results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Why Choose Sparks */
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Timeline */
+  .timeline-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  /* Gallery Grid */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Contact */
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+/* Mobile Devices & Small Tablets (426px - 768px) */
+@media (max-width: 768px) {
+  .hero-section {
+    padding-top: 120px;
+    padding-bottom: 60px;
+  }
+
+  .hero-headline {
+    font-size: 2.2rem;
+  }
+
+  .hero-subheading {
+    font-size: 0.98rem;
+  }
+
+  .section-title {
+    font-size: 1.9rem;
+  }
+
+  /* Stats Section */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .stat-card {
+    padding: 20px 14px;
+  }
+
+  .stat-number {
+    font-size: 2.2rem;
+  }
+
+  /* Courses & Faculty Grid */
+  .courses-grid,
+  .faculty-grid,
+  .results-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Timeline Step */
+  .timeline-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  /* Gallery */
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Testimonials */
+  .testimonial-card {
+    padding: 24px 16px;
+  }
+
+  .testimonial-text {
+    font-size: 0.95rem;
+  }
+
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .floating-actions {
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .btn-float {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* Ultra Mobile Devices (320px - 425px) */
+@media (max-width: 425px) {
+  .container {
+    width: 94%;
+  }
+
+  .hero-headline {
+    font-size: 1.8rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .floating-badge {
+    padding: 8px 12px;
+    font-size: 0.75rem;
+  }
+
+  .badge-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .contact-form-card {
+    padding: 24px 16px;
+  }
+}
