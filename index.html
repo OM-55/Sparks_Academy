@@ -41,7 +41,7 @@
     "url": "https://sparksacademy.edu",
     "logo": "images/hero-student.svg",
     "description": "Premier Coaching Institute for JEE, NEET, MHT-CET and Foundation programs.",
-    "telephone": "+91 98765 43210",
+    "telephone": "+91 9623438523",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Sparks Knowledge Tower, Education Hub Road",
@@ -94,6 +94,7 @@
           <a href="#results" class="nav-link">Results</a>
           <a href="#testimonials" class="nav-link">Reviews</a>
           <a href="#gallery" class="nav-link">Gallery</a>
+          <a href="#students" class="nav-link">Students</a>
           <a href="#admissions" class="nav-link">Admissions</a>
           <a href="#contact" class="nav-link">Contact</a>
         </nav>
@@ -127,6 +128,7 @@
     <a href="#results" class="mobile-nav-link">Top Results</a>
     <a href="#testimonials" class="mobile-nav-link">Testimonials</a>
     <a href="#gallery" class="mobile-nav-link">Gallery</a>
+    <a href="#students" class="mobile-nav-link">Student Photos</a>
     <a href="#admissions" class="mobile-nav-link">Admission Process</a>
     <a href="#contact" class="mobile-nav-link">Contact Us</a>
     <a href="#contact" class="btn btn-primary" style="margin-top: 10px;">Get Started</a>
@@ -596,7 +598,7 @@
           <p class="section-subtitle">Consistent extraordinary results year after year in national & state level entrance examinations.</p>
         </div>
 
-        <div class="results-grid">
+        <div class="results-grid" id="results-grid-dynamic">
 
           <div class="ranker-card reveal">
             <div class="ranker-badge">AIR 1</div>
@@ -798,6 +800,47 @@
       </div>
     </section>
 
+    <!-- STUDENT PHOTOS SECTION -->
+    <section id="students" class="gallery-section" style="background: rgba(15,118,110,0.03);">
+      <div class="container">
+        <div class="text-center reveal">
+          <div class="section-tag">Our Students</div>
+          <h2 class="section-title">Student <span>Photo Gallery</span></h2>
+          <p class="section-subtitle">Celebrating our bright students — their hard work, dedication, and achievements that make Sparks Academy proud.</p>
+        </div>
+
+        <!-- Dynamic mount point — populated by public-data.js from Supabase -->
+        <!-- Hardcoded placeholder cards shown when Supabase is not configured -->
+        <div class="gallery-grid" id="student-gallery-grid">
+
+          <div class="gallery-item reveal" data-category="students">
+            <img src="images/ranker-1.svg" alt="Sparks Academy Student" loading="lazy">
+            <div class="gallery-overlay">
+              <h4>Our Students</h4>
+              <p>Photos coming soon</p>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal delay-1" data-category="students">
+            <img src="images/ranker-2.svg" alt="Sparks Academy Student" loading="lazy">
+            <div class="gallery-overlay">
+              <h4>Top Rankers</h4>
+              <p>JEE &amp; NEET 2025</p>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal delay-2" data-category="students">
+            <img src="images/ranker-3.svg" alt="Sparks Academy Student" loading="lazy">
+            <div class="gallery-overlay">
+              <h4>Achievers</h4>
+              <p>MHT-CET 2025</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
     <!-- ADMISSION PROCESS TIMELINE -->
     <section id="admissions" class="admission-section">
       <div class="container">
@@ -925,7 +968,7 @@
               <div class="info-icon">📍</div>
               <div class="info-text">
                 <h4>Campus Address</h4>
-                <p>Sparks Knowledge Tower, Education Hub Road, Dadar West, Mumbai - 400028</p>
+                <p id="contact-address-text">Sparks Knowledge Tower, Education Hub Road, Dadar West, Mumbai - 400028</p>
               </div>
             </div>
 
@@ -933,7 +976,10 @@
               <div class="info-icon">📞</div>
               <div class="info-text">
                 <h4>Call Us Direct</h4>
-                <p>+91 98765 43210 / +91 98765 43211</p>
+                <p id="contact-phones">
+                  <a href="tel:+919623438523" class="sparks-tel-link">+91 9623438523</a> /
+                  <a href="tel:+917719867763" class="sparks-tel-link">+91 7719867763</a>
+                </p>
               </div>
             </div>
 
@@ -941,7 +987,7 @@
               <div class="info-icon">✉️</div>
               <div class="info-text">
                 <h4>Email Support</h4>
-                <p>admissions@sparksacademy.edu / info@sparksacademy.edu</p>
+                <p id="contact-email-text">admissions@sparksacademy.edu / info@sparksacademy.edu</p>
               </div>
             </div>
 
@@ -1060,10 +1106,10 @@
 
   <!-- FLOATING ACTION BUTTONS -->
   <div class="floating-actions">
-    <a href="https://wa.me/919876543210" target="_blank" class="btn-float btn-float-wa" aria-label="Chat on WhatsApp">
+    <a id="float-wa-btn" href="https://wa.me/919623438523" target="_blank" class="btn-float btn-float-wa" aria-label="Chat on WhatsApp">
       💬
     </a>
-    <a href="tel:+919876543210" class="btn-float btn-float-call" aria-label="Call Sparks Academy">
+    <a id="float-call-btn" href="tel:+919623438523" class="btn-float btn-float-call" aria-label="Call Sparks Academy">
       📞
     </a>
     <button id="back-to-top" class="btn-float btn-float-top" aria-label="Back to Top">
@@ -1083,5 +1129,9 @@
   <script src="js/gallery.js"></script>
   <script src="js/faq.js"></script>
   <script src="js/main.js"></script>
+
+  <!-- Supabase public hydration (config must come first) -->
+  <script src="js/config.js"></script>
+  <script src="js/public-data.js"></script>
 </body>
 </html>

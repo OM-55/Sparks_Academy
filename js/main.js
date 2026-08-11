@@ -245,6 +245,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   revealElements.forEach(el => revealObserver.observe(el));
 
+  /* Expose for use by public-data.js hydration */
+  window._sparksRevealObserver = revealObserver;
+
+
   /* ------------------------------------------------------------------------
      9. ABOUT SECTION TAB HANDLER
      ------------------------------------------------------------------------ */

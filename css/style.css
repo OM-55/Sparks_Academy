@@ -1791,3 +1791,18 @@ img {
 .btn-float:hover {
   transform: scale(1.12);
 }
+
+/* --------------------------------------------------------------------------
+   19. TEL LINK STYLE (Contact numbers)
+   -------------------------------------------------------------------------- */
+.sparks-tel-link {
+  color: var(--primary-light);
+  font-weight: 600;
+  transition: var(--transition-fast);
+}
+
+.sparks-tel-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
