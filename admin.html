@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sparks Academy — Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+      </div>
+      <h1 class="login-title">Sparks Admin</h1>
+      <p class="login-sub">Sign in to manage site content</p>
+
+      <div id="login-error" class="alert alert-error" style="display:none"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="admin-email">Email</label>
+          <input type="email" id="admin-email" class="form-control" placeholder="admin@sparksacademy.edu" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-password">Password</label>
+          <input type="password" id="admin-password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" id="login-btn" class="btn btn-primary" style="width:100%">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN APP (hidden until logged in) -->
+  <div id="admin-app" style="display:none">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <span>Sparks Admin</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-link active" data-section="content">
+          <span class="sidebar-icon">📝</span> Site Content
+        </a>
+        <a href="#" class="sidebar-link" data-section="students">
+          <span class="sidebar-icon">🎓</span> Students
+        </a>
+        <a href="#" class="sidebar-link" data-section="gallery">
+          <span class="sidebar-icon">🖼️</span> Gallery
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank" class="sidebar-link">
+          <span class="sidebar-icon">🌐</span> View Site
+        </a>
+        <button id="signout-btn" class="sidebar-link sidebar-signout">
+          <span class="sidebar-icon">🚪</span> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+      <div id="admin-toast" class="admin-toast" style="display:none"></div>
+
+      <!-- SECTION: Site Content -->
+      <section id="section-content" class="admin-section active">
+        <div class="section-header">
+          <h2>Site Content</h2>
+          <p>Edit the key/value pairs that appear on the public website.</p>
+        </div>
+        <div class="card">
+          <div id="content-loading" class="loading-row">Loading…</div>
+          <form id="content-form" style="display:none">
+            <div id="content-fields"></div>
+            <button type="submit" class="btn btn-primary" style="margin-top:16px">Save All Changes</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SECTION: Students -->
+      <section id="section-students" class="admin-section">
+        <div class="section-header">
+          <h2>Students</h2>
+          <button id="add-student-btn" class="btn btn-primary">+ Add Student</button>
+        </div>
+
+        <!-- Add/Edit Student Form -->
+        <div class="card" id="student-form-card" style="display:none">
+          <h3 id="student-form-title">Add Student</h3>
+          <form id="student-form">
+            <input type="hidden" id="student-id">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="s-name">Full Name *</label>
+                <input type="text" id="s-name" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-rank">Rank (e.g. AIR 1) *</label>
+                <input type="text" id="s-rank" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-exam">Exam *</label>
+                <input type="text" id="s-exam" class="form-control" placeholder="JEE Advanced 2025" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-score">Score / Percentile</label>
+                <input type="text" id="s-score" class="form-control" placeholder="100% Percentile">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-batch">Batch</label>
+                <input type="text" id="s-batch" class="form-control" placeholder="JEE 2025">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-sort">Sort Order</label>
+                <input type="number" id="s-sort" class="form-control" value="0" min="0">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">
+                <input type="checkbox" id="s-featured"> Featured on Wall of Fame
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="s-photo">Photo</label>
+              <input type="file" id="s-photo" class="form-control" accept="image/*">
+              <div id="s-photo-preview" class="img-preview" style="display:none">
+                <img id="s-photo-img" src="" alt="Preview">
+                <button type="button" id="s-photo-delete" class="btn btn-danger btn-sm">Delete Photo</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button type="submit" class="btn btn-primary">Save Student</button>
+              <button type="button" id="student-form-cancel" class="btn btn-secondary">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Students Table -->
+        <div class="card">
+          <div id="students-loading" class="loading-row">Loading…</div>
+          <div id="students-table-wrap" style="display:none">
+            <table class="data-table" id="students-table">
+              <thead>
+                <tr>
+                  <th>Photo</th><th>Name</th><th>Rank</th><th>Exam</th><th>Featured</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="students-tbody"></tbody>
+            </table>
+            <p id="students-empty" class="empty-msg" style="display:none">No students yet. Click "+ Add Student" to begin.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Gallery -->
+      <section id="section-gallery" class="admin-section">
+        <div class="section-header">
+          <h2>Gallery</h2>
+          <button id="add-gallery-btn" class="btn btn-primary">+ Add Image</button>
+        </div>
+
+        <!-- Add/Edit Gallery Form -->
+        <div class="card" id="gallery-form-card" style="display:none">
+          <h3 id="gallery-form-title">Add Gallery Image</h3>
+          <form id="gallery-form">
+            <input type="hidden" id="gallery-id">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="g-title">Title *</label>
+                <input type="text" id="g-title" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="g-caption">Caption</label>
+                <input type="text" id="g-caption" class="form-control">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="g-category">Category</label>
+                <select id="g-category" class="form-control">
+                  <option value="students">Students</option>
+                  <option value="classrooms">Classrooms</option>
+                  <option value="labs">Labs &amp; Library</option>
+                  <option value="events">Events &amp; Felicitations</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="g-sort">Sort Order</label>
+                <input type="number" id="g-sort" class="form-control" value="0" min="0">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="g-photo">Image *</label>
+              <input type="file" id="g-photo" class="form-control" accept="image/*">
+              <div id="g-photo-preview" class="img-preview" style="display:none">
+                <img id="g-photo-img" src="" alt="Preview">
+                <button type="button" id="g-photo-delete" class="btn btn-danger btn-sm">Delete Image</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button type="submit" class="btn btn-primary">Save Image</button>
+              <button type="button" id="gallery-form-cancel" class="btn btn-secondary">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="card">
+          <div id="gallery-loading" class="loading-row">Loading…</div>
+          <div id="gallery-grid-wrap" style="display:none">
+            <div class="admin-gallery-grid" id="admin-gallery-grid"></div>
+            <p id="gallery-empty" class="empty-msg" style="display:none">No gallery images yet. Click "+ Add Image" to begin.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
