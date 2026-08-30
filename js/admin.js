@@ -147,7 +147,66 @@
   }
 
   /* ---------------------------------------------------------------------- */
-  /* 7. SITE CONTENT section                                                  */
+  /* 7. Auth fetch helpers — bypass supabase-js session propagation issues  */
+  /* ---------------------------------------------------------------------- */
+
+  /** Get current access token or throw */
+  async function getToken() {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.access_token) {
+      await supabase.auth.signOut();
+      throw new Error('Session expired. Please sign in again.');
+    }
+    return session.access_token;
+  }
+
+  /** Authenticated fetch to PostgREST */
+  async function dbFetch(method, table, body, matchCol, matchVal) {
+    const token = await getToken();
+    let url = `${SUPABASE_URL}/rest/v1/${table}`;
+    if (matchCol && matchVal) url += `?${matchCol}=eq.${encodeURIComponent(matchVal)}`;
+    const res = await fetch(url, {
+      method,
+      headers: {
+        'apikey': SUPABASE_ANON,
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    if (!res.ok) {
+      const d = await res.json().catch(() => ({}));
+      throw new Error(d.message || d.hint || `DB error ${res.status}`);
+    }
+  }
+
+  /** Authenticated file upload to Supabase Storage */
+  async function uploadFile(storagePath, file) {
+    const token = await getToken();
+    const res = await fetch(
+      `${SUPABASE_URL}/storage/v1/object/sparks-media/${storagePath}`,
+      {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_ANON,
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': file.type || 'application/octet-stream',
+          'x-upsert': 'true'
+        },
+        body: file
+      }
+    );
+    if (!res.ok) {
+      const d = await res.json().catch(() => ({}));
+      throw new Error(d.message || d.error || `Upload error ${res.status}`);
+    }
+    const { data } = supabase.storage.from('sparks-media').getPublicUrl(storagePath);
+    return data.publicUrl;
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* 8. SITE CONTENT section                                                  */
   /* ---------------------------------------------------------------------- */
   const CONTENT_LABELS = {
     hero_headline:    'Hero Headline',
@@ -195,23 +254,20 @@
 
   document.getElementById('content-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const btn = e.target.querySelector('[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Saving…';
     const inputs = document.querySelectorAll('#content-fields [data-key]');
-    const updates = [];
-    inputs.forEach(inp => {
-      updates.push(
-        supabase.from('site_content')
-          .update({ value: inp.value, updated_at: new Date().toISOString() })
-          .eq('key', inp.dataset.key)
-      );
-    });
-
     try {
-      const results = await Promise.all(updates);
-      const failed = results.filter(r => r.error);
-      if (failed.length > 0) toast('Some updates failed: ' + failed[0].error.message, 'error');
-      else toast('Site content saved successfully!');
+      for (const inp of inputs) {
+        await dbFetch('PATCH', 'site_content',
+          { value: inp.value, updated_at: new Date().toISOString() },
+          'key', inp.dataset.key);
+      }
+      toast('Site content saved successfully!');
     } catch (err) {
       toast('Error: ' + err.message, 'error');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Save All Changes';
     }
   });
 
@@ -305,18 +361,16 @@
     btn.disabled = true; btn.textContent = 'Saving…';
 
     try {
-      const id       = document.getElementById('student-id').value;
+      const id        = document.getElementById('student-id').value;
       const fileInput = document.getElementById('s-photo');
-      let photo_url  = document.getElementById('s-photo-img').src || '';
+      let photo_url   = document.getElementById('s-photo-img').src || '';
+      /* strip blob: URLs — only keep real https URLs */
+      if (photo_url.startsWith('blob:')) photo_url = '';
 
-      /* Upload new photo if selected */
       if (fileInput.files.length > 0) {
         const file = fileInput.files[0];
         const path = `students/${Date.now()}-${file.name.replace(/\s/g, '_')}`;
-        const { error: upErr } = await supabase.storage.from('sparks-media').upload(path, file, { upsert: true });
-        if (upErr) throw upErr;
-        const { data: urlData } = supabase.storage.from('sparks-media').getPublicUrl(path);
-        photo_url = urlData.publicUrl;
+        photo_url = await uploadFile(path, file);
       }
 
       const payload = {
@@ -330,14 +384,12 @@
         photo_url
       };
 
-      let err;
       if (id) {
-        ({ error: err } = await supabase.from('students').update(payload).eq('id', id));
+        await dbFetch('PATCH', 'students', payload, 'id', id);
       } else {
-        ({ error: err } = await supabase.from('students').insert(payload));
+        await dbFetch('POST', 'students', payload);
       }
 
-      if (err) throw err;
       toast('Student saved!');
       closeStudentForm();
       loadStudents();
@@ -350,11 +402,14 @@
 
   async function deleteStudent(student) {
     if (!confirm(`Delete "${student.name}"? This cannot be undone.`)) return;
-    const { error } = await supabase.from('students').delete().eq('id', student.id);
-    if (error) { toast('Delete failed: ' + error.message, 'error'); return; }
-    if (student.photo_url) deleteStorageFile(student.photo_url);
-    toast('Student deleted.');
-    loadStudents();
+    try {
+      await dbFetch('DELETE', 'students', null, 'id', student.id);
+      if (student.photo_url) deleteStorageFile(student.photo_url);
+      toast('Student deleted.');
+      loadStudents();
+    } catch (err) {
+      toast('Delete failed: ' + err.message, 'error');
+    }
   }
 
   /* Photo preview for student */
@@ -462,14 +517,12 @@
       const id        = document.getElementById('gallery-id').value;
       const fileInput = document.getElementById('g-photo');
       let image_url   = document.getElementById('g-photo-img').src || '';
+      if (image_url.startsWith('blob:')) image_url = '';
 
       if (fileInput.files.length > 0) {
         const file = fileInput.files[0];
         const path = `gallery/${Date.now()}-${file.name.replace(/\s/g, '_')}`;
-        const { error: upErr } = await supabase.storage.from('sparks-media').upload(path, file, { upsert: true });
-        if (upErr) throw upErr;
-        const { data: urlData } = supabase.storage.from('sparks-media').getPublicUrl(path);
-        image_url = urlData.publicUrl;
+        image_url = await uploadFile(path, file);
       }
 
       if (!image_url && !id) {
@@ -486,14 +539,12 @@
         image_url
       };
 
-      let err;
       if (id) {
-        ({ error: err } = await supabase.from('gallery').update(payload).eq('id', id));
+        await dbFetch('PATCH', 'gallery', payload, 'id', id);
       } else {
-        ({ error: err } = await supabase.from('gallery').insert(payload));
+        await dbFetch('POST', 'gallery', payload);
       }
 
-      if (err) throw err;
       toast('Gallery item saved!');
       closeGalleryForm();
       loadGallery();
@@ -506,11 +557,14 @@
 
   async function deleteGalleryItem(item) {
     if (!confirm(`Delete "${item.title}"? This cannot be undone.`)) return;
-    const { error } = await supabase.from('gallery').delete().eq('id', item.id);
-    if (error) { toast('Delete failed: ' + error.message, 'error'); return; }
-    if (item.image_url) deleteStorageFile(item.image_url);
-    toast('Gallery item deleted.');
-    loadGallery();
+    try {
+      await dbFetch('DELETE', 'gallery', null, 'id', item.id);
+      if (item.image_url) deleteStorageFile(item.image_url);
+      toast('Gallery item deleted.');
+      loadGallery();
+    } catch (err) {
+      toast('Delete failed: ' + err.message, 'error');
+    }
   }
 
   /* Photo preview for gallery */
@@ -534,12 +588,16 @@
   /* ---------------------------------------------------------------------- */
   async function deleteStorageFile(publicUrl) {
     try {
-      /* Extract the path after /sparks-media/ */
       const marker = '/sparks-media/';
       const idx = publicUrl.indexOf(marker);
       if (idx === -1) return;
-      const path = decodeURIComponent(publicUrl.slice(idx + marker.length));
-      await supabase.storage.from('sparks-media').remove([path]);
+      const storagePath = decodeURIComponent(publicUrl.slice(idx + marker.length));
+      const token = await getToken().catch(() => null);
+      if (!token) return;
+      await fetch(
+        `${SUPABASE_URL}/storage/v1/object/sparks-media/${storagePath}`,
+        { method: 'DELETE', headers: { 'apikey': SUPABASE_ANON, 'Authorization': `Bearer ${token}` } }
+      );
     } catch { /* non-fatal */ }
   }
 
